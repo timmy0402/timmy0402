@@ -16,7 +16,7 @@ I do coding and Rubik's cube !
 
 ---
 
-### My project during school machines to see
+### My project during school
 
 #### [Yeast Analysis Tools](https://github.com/BrentLagesse/CytoCV)
 
