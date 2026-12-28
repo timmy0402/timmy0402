@@ -6,75 +6,202 @@ I do coding and Rubik's cube !
 
 ---
 
-### What I'm up to
+### `GET /me`
 
-🏢 Writing Go and Python at **Koddi**
+```http
+HTTP/1.1 200 OK
 
-🎓 Starting an **MS in CS at Georgia Tech**
+{
+  "name": "Tim Huynh",
+  "location": "Grand Prairie, TX",
+  "now": [
+    "Writing Go and Python at Koddi",
+    "Starting an MS in CS at Georgia Tech",
+    "Keeping CubeCrafter alive across 100+ Discord servers"
+  ]
+}
+```
 
-🤖 Keeping **CubeCrafter** alive across 100+ Discord servers
+### `GET /experience`
+
+```http
+HTTP/1.1 200 OK
+
+[
+  {
+    "title": "Jr. Software Engineer",
+    "company": "Koddi",
+    "location": "Fort Worth, TX",
+    "dates": "Jun 2026 – Present"
+  },
+  {
+    "title": "AI Engineer Intern",
+    "company": "FPT Retail",
+    "location": "Ho Chi Minh City, VN",
+    "dates": "Oct 2025 – Jan 2026"
+  },
+  {
+    "title": "Student Technology Consultant",
+    "company": "UW Library",
+    "dates": "Jun 2023 – Aug 2025"
+  }
+]
+```
+
+### `GET /education`
+
+```http
+HTTP/1.1 206 Partial Content
+
+[
+  {
+    "degree": "MS Computer Science",
+    "school": "Georgia Tech",
+    "expected": "Dec 2028"
+  },
+  {
+    "degree": "BS Computer Science & Software Engineering",
+    "school": "University of Washington",
+    "graduated": "Aug 2025"
+  }
+]
+```
 
 ---
 
-### My project during school
+## Projects from school
 
-#### [Yeast Analysis Tools](https://github.com/BrentLagesse/CytoCV)
+### [`GET /projects/yeast-analysis-tools`](https://github.com/BrentLagesse/CytoCV)
 
-A lab full of researchers was counting dots on yeast samples by hand. I came in as a capstone research student and built the OpenCV pipeline that does it for them — wrapped in a Django platform on Azure with PostgreSQL and a private network. Hours a week, gone.
+```http
+HTTP/1.1 200 OK
 
-`Django` · `OpenCV` · `Azure` · `PostgreSQL`
-
+{
+  "role": "Capstone research student",
+  "problem": "A lab full of researchers was counting dots on yeast samples by hand",
+  "solution": "An OpenCV pipeline that does it for them, wrapped in a Django platform",
+  "runs_on": "Azure, with PostgreSQL and a private network",
+  "impact": "Hours a week, gone",
+  "stack": ["Django", "OpenCV", "Azure", "PostgreSQL"]
+}
+```
 
 <!-- One line on what actually broke — the detection edge case, the threshold tuning, whatever ate your weekend. -->
 
-#### [Hand Gesture Movement](https://github.com/timmy0402/CSS427Project)
+### [`GET /projects/hand-gesture-movement`](https://github.com/timmy0402/CSS427Project)
 
-Strap an Arduino to your hand, stream accelerometer and gyro data over Bluetooth, and watch your hand show up in a 3D plot in **under 200ms**. Wave at your laptop and it waves back, more or less.
+```http
+HTTP/1.1 200 OK
 
-`Arduino` · `C` · `Python` · `Bluetooth`
+{
+  "input": "An Arduino strapped to your hand",
+  "stream": "Accelerometer and gyro data over Bluetooth",
+  "output": "Your hand, in a 3D plot",
+  "latency": "under 200ms",
+  "note": "Wave at your laptop and it waves back, more or less",
+  "stack": ["Arduino", "C", "Python", "Bluetooth"]
+}
+```
 
 <!-- One line on the hard part. Bluetooth buffering? Sensor drift? Say what it was. -->
 
 ---
 
-### My endless Cubing Projects 
+## My endless cubing projects
 
-I'm a speedcuber, and two of these projects are just that hobby getting out of hand.
+### [`GET /projects/cubecrafter`](https://cubecrafter.app/)
 
-#### [CubeCrafter](https://cubecrafter.app/)
+```http
+HTTP/1.1 200 OK
 
-A Discord bot for the speedcubing community that somehow ended up in **100+ servers**. Tracks solve times in SQL, ships through GitHub Actions and containers so nobody notices a deploy.
+{
+  "what": "A Discord bot for the speedcubing community",
+  "servers": "100+",
+  "how_did_that_happen": null,
+  "storage": "Solve times in SQL",
+  "deploys": "GitHub Actions and containers, so nobody notices one",
+  "stack": ["Go", "SQL", "Docker", "GitHub Actions"]
+}
+```
 
-`Python` · `SQL` · `Docker` · `GitHub Actions`
+Source: [Go bot](https://github.com/timmy0402/cube-crafter-golang) · [the Python original](https://github.com/timmy0402/cube-crafter)
 
+### [`GET /projects/cubecrafter-api`](https://api.cubecrafter.app/docs)
 
-<!-- Link the repo too, not just the app — people on GitHub want the source. -->
+```http
+HTTP/1.1 200 OK
 
-#### Neural Network Library
+{
+  "what": "A public API for 18 WCA events. Yes, this one is an actual API",
+  "returns": ["scrambles", "pictures", "solutions", "algorithm practice"],
+  "built_on": "TNoodle, the WCA's own scramble library",
+  "auth": "No key needed",
+  "rate_limit": "60 requests a minute, so be nice",
+  "stack": ["Kotlin", "Spring Boot", "Docker", "GitHub Actions"]
+}
+```
 
-Built a neural net from scratch in NumPy. No PyTorch, no Keras, just forward and backward passes and a lot of debugging. **98% on MNIST** — and then, obviously, I taught it to solve a 2x2 cube. Lands it **90%** of the time.
+Source: [cube-crafter-api](https://github.com/timmy0402/cube-crafter-api)
 
-`Python` · `NumPy` · `Machine Learning`
+Go on, scramble a 2x2:
+
+```sh
+curl https://api.cubecrafter.app/v1/puzzles/222/scrambles
+```
+
+### `GET /projects/neural-network-library`
+
+```http
+HTTP/1.1 200 OK
+
+{
+  "what": "A neural net from scratch in NumPy. No PyTorch, no Keras",
+  "how": "Forward passes, backward passes and a lot of debugging",
+  "mnist_accuracy": "98%",
+  "and_then": "Obviously, I taught it to solve a 2x2 cube",
+  "cube_solve_rate": "90%",
+  "stack": ["Python", "NumPy", "Machine Learning"]
+}
+```
+
+### `DELETE /hobbies/cubing`
+
+```http
+HTTP/1.1 403 Forbidden
+
+{
+  "error": "I'm a speedcuber",
+  "reason": "Three of these projects are just that hobby getting out of hand"
+}
+```
 
 ---
 
-### What I reach for
+### `GET /skills`
 
-**Go and Python** most days, **C++** when speed matters. Django and FastAPI on the backend, PyTorch and scikit-learn for models, OpenCV when there's a camera involved. Azure and Docker to get it out the door, PostgreSQL underneath it all. Java and C are in the toolbox, but I won't pretend they're sharp.
+```http
+HTTP/1.1 200 OK
 
-Azure **AZ-900** · **DP-900**
+{
+  "most_days": ["Go", "Python"],
+  "when_speed_matters": ["C++"],
+  "on_the_jvm": ["Kotlin", "Spring Boot"],
+  "backend": ["Django", "FastAPI"],
+  "models": ["PyTorch", "scikit-learn"],
+  "when_theres_a_camera": ["OpenCV"],
+  "out_the_door": ["Azure", "Docker"],
+  "underneath_it_all": ["PostgreSQL"],
+  "wont_pretend_theyre_sharp": ["Java", "C"],
+  "certifications": ["Azure AZ-900", "Azure DP-900"]
+}
+```
 
----
+### [`POST /messages`](mailto:timhmn04@gmail.com)
 
-###  How I got here
+```http
+HTTP/1.1 202 Accepted
 
-**Jr. Software Engineer** — Koddi · Fort Worth, TX · Jun 2026 – Present
-
-**AI Engineer Intern** — FPT Retail · Ho Chi Minh City, VN · Oct 2025 – Jan 2026
-
-**Student Technology Consultant** — UW Library · Jun 2023 – Aug 2025
-
-**MS Computer Science** — Georgia Tech · Expected Dec 2028 
-
-**BS Computer Science & Software Engineering** — University of Washington · Aug 2025
-
+{
+  "to": "timhmn04@gmail.com"
+}
+```
